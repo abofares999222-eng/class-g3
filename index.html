@@ -1,370 +1,299 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0f766e">
-<meta name="author" content="الأستاذ عيسى الحربي — مجمع الجهراء التعليمي">
-<title>مختبر الثالث الابتدائي — رياضيات ف١ وف٢</title>
-<style>
-  *{box-sizing:border-box}
-  body{
-    margin:0;padding:14px;
-    font-family:Tahoma,Arial,sans-serif;
-    background:linear-gradient(160deg,#0f172a 0%,#134e4a 55%,#1e293b 100%);
-    color:#f8fafc;direction:rtl;text-align:center;min-height:100vh;
-  }
-  .wrap{max-width:980px;margin:0 auto}
-  .hero{
-    background:linear-gradient(135deg,#0f766e,#0284c7);
-    border:2px solid rgba(255,255,255,.22);
-    border-radius:26px;padding:20px;
-    box-shadow:0 14px 34px rgba(2,6,23,.45);
-  }
-  .hero h1{margin:0;font-size:30px;font-weight:900;letter-spacing:.2px}
-  .hero p{margin:6px 0 0;font-size:15px;font-weight:700;opacity:.95}
-  .bar{
-    display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;
-    margin-top:14px;
-  }
-  .badge{
-    background:#fde047;color:#0f172a;font-weight:900;
-    padding:8px 16px;border-radius:999px;font-size:16px;
-  }
-  .seg{
-    display:inline-flex;background:rgba(15,23,42,.45);padding:4px;border-radius:16px;
-    border:1px solid rgba(255,255,255,.2);
-  }
-  .seg button{
-    border:none;background:transparent;color:#e2e8f0;font-family:inherit;
-    font-weight:900;font-size:14px;padding:8px 14px;border-radius:12px;cursor:pointer;
-  }
-  .seg button.active{background:#fff;color:#0f172a}
-  .btn{
-    border:none;border-radius:15px;padding:10px 16px;font-family:inherit;
-    font-weight:900;font-size:15px;cursor:pointer;background:#fff;color:#0f172a;
-  }
-  .btn:active{transform:scale(.97)}
-  .btn-accent{background:#f59e0b;color:#0f172a}
-  .btn-ok{background:#10b981;color:#052e16}
-
-  .tabs{
-    display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));
-    gap:10px;margin-top:14px;
-  }
-  .tab{
-    border:2px solid rgba(148,163,184,.35);
-    background:rgba(15,23,42,.72);color:#f1f5f9;
-    border-radius:20px;padding:14px 10px;font-family:inherit;
-    font-weight:900;font-size:15px;cursor:pointer;
-    display:flex;flex-direction:column;align-items:center;gap:6px;
-  }
-  .tab .ic{font-size:28px}
-  .tab .tag{font-size:11px;padding:2px 9px;border-radius:999px;background:rgba(56,189,248,.22);color:#bae6fd}
-  .tab.active{background:#0ea5e9;border-color:#7dd3fc;color:#fff;transform:translateY(-2px)}
-  .tab.active .tag{background:rgba(15,23,42,.35);color:#fff}
-
-  .stage{
-    margin-top:14px;background:#ffffff;color:#0f172a;
-    border-radius:26px;padding:24px;box-shadow:0 16px 36px rgba(2,6,23,.4);
-    border:4px solid #38bdf8;
-  }
-  .q-head{font-size:24px;font-weight:900;color:#0f766e;margin-bottom:12px}
-  .q-sub{font-size:16px;font-weight:700;color:#475569;margin-bottom:14px}
-
-  .place-board{
-    display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:620px;margin:14px auto;
-  }
-  .col-box{
-    border:3px solid #cbd5e1;border-radius:20px;padding:14px;background:#f8fafc;
-  }
-  .col-box.hundreds{border-color:#7c3aed;background:#f5f3ff}
-  .col-box.tens{border-color:#0284c7;background:#f0f9ff}
-  .col-box.ones{border-color:#059669;background:#ecfdf5}
-  .col-lbl{font-size:15px;font-weight:900;margin-bottom:8px}
-  .col-num{font-size:44px;font-weight:900;line-height:1.1}
-
-  .math-box{
-    display:inline-block;background:#f1f5f9;border:3px solid #0f172a;
-    border-radius:22px;padding:16px 34px;font-size:44px;font-weight:900;
-    margin:10px auto 16px;
-  }
-  .opts{
-    display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
-    gap:12px;max-width:720px;margin:12px auto;
-  }
-  .opt{
-    border:3px solid #cbd5e1;background:#f8fafc;color:#0f172a;
-    border-radius:20px;padding:18px 12px;font-size:28px;font-weight:900;
-    cursor:pointer;font-family:inherit;
-  }
-  .opt:hover{border-color:#0284c7}
-  .opt.good{background:#dcfce7;border-color:#16a34a;color:#14532d}
-  .opt.bad{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
-
-  .frac-bar{
-    display:grid;gap:6px;max-width:460px;margin:14px auto;
-    background:#e2e8f0;padding:8px;border-radius:16px;
-  }
-  .frac-seg{
-    height:52px;border-radius:11px;background:#fff;border:2px solid #0f766e;
-    display:flex;align-items:center;justify-content:center;font-weight:900;
-  }
-  .frac-seg.filled{background:#14b8a6;color:#fff}
-
-  .input-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
-  .ans-inp{
-    width:170px;font-size:30px;font-weight:900;text-align:center;
-    padding:10px;border:3px solid #0284c7;border-radius:16px;font-family:inherit;
-  }
-
-  .feedback{margin-top:16px;min-height:36px;font-size:22px;font-weight:900}
-  .feedback.ok{color:#15803d}
-  .feedback.try{color:#b45309}
-
-  .footer{
-    margin-top:14px;padding:12px;border-radius:16px;
-    background:rgba(15,23,42,.65);border:1px solid rgba(255,255,255,.16);
-    font-size:13px;font-weight:700;color:#cbd5e1;
-  }
-  .footer strong{color:#fde047}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مختبر الثالث الابتدائي التفاعلي</title>
+  <meta name="theme-color" content="#0f766e">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #0f766e;
+      --accent-2: #14b8a6;
+      --ok: #16a34a;
+      --err: #dc2626;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: #0b1120;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+    .stats {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+    }
+    .pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+    main {
+      width: 100%;
+      max-width: 780px;
+      margin: 22px auto;
+      padding: 0 14px 36px;
+      flex: 1;
+    }
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+    }
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent-2);
+    }
+    button.active {
+      outline: 2px solid var(--accent-2);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .prompt {
+      font-size: 1.35rem;
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+    .opts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .opt {
+      padding: 14px;
+      font-size: 1.15rem;
+      font-weight: 600;
+      text-align: center;
+    }
+    .opt.ok { background: var(--ok); border-color: #4ade80; }
+    .opt.err { background: var(--err); border-color: #f87171; }
+    .msg {
+      margin-top: 14px;
+      min-height: 28px;
+      font-weight: 600;
+    }
+    .footer-note {
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+  </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="hero">
+  <header>
     <h1>📐 مختبر الثالث الابتدائي التفاعلي</h1>
-    <p>نسخة صفية شاملة لدروس الفصل الدراسي الأول والفصل الدراسي الثاني • أرقام عربية (٠–٩)</p>
-    <div class="bar">
-      <div class="seg" id="termSeg">
-        <button type="button" data-term="all" class="active">الكل</button>
-        <button type="button" data-term="t1">ف١</button>
-        <button type="button" data-term="t2">ف٢</button>
-      </div>
-      <span class="badge" id="scoreBadge">🏆 النقاط: ٠</span>
-      <span class="badge" id="streakBadge">🔥 السلسلة: ٠</span>
-      <button class="btn btn-accent" id="nextBtn" type="button">سؤال جديد ⬅️</button>
-      <button class="btn" id="resetBtn" type="button">تصفير</button>
+    <div class="stats">
+      <span class="pill" id="scorePill">النقاط: ٠</span>
+      <span class="pill" id="streakPill">السلسلة: ٠</span>
+      <span class="pill" id="netPill">الحالة: متصل</span>
     </div>
-  </div>
+  </header>
 
-  <div class="tabs" id="tabs"></div>
+  <main>
+    <div class="toolbar">
+      <button class="mode-btn active" data-mode="mul">الضرب</button>
+      <button class="mode-btn" data-mode="add">الجمع</button>
+      <button class="mode-btn" data-mode="sub">الطرح</button>
+      <button class="mode-btn" data-mode="place">القيمة المنزلية</button>
+      <button class="primary" id="nextBtn">سؤال جديد</button>
+      <button id="resetBtn">تصفير التقدم</button>
+    </div>
 
-  <div class="stage">
-    <div id="board"></div>
-    <div class="feedback" id="feedback"></div>
-  </div>
+    <section class="card">
+      <div class="prompt" id="prompt">جاري تجهيز السؤال...</div>
+      <div class="opts" id="opts"></div>
+      <div class="msg" id="msg"></div>
+      <div class="footer-note">
+        <span>إعداد: الأستاذ عيسى الحربي — مجمع الجهراء التعليمي</span>
+        <span id="donePill">المحاولات: ٠</span>
+      </div>
+    </section>
+  </main>
 
-  <footer class="footer">
-    © ٢٠٢٦ جميع الحقوق محفوظة — إعداد: <strong>الأستاذ عيسى الحربي</strong> • مجمع الجهراء التعليمي
-  </footer>
-</div>
+  <script>
+    (function () {
+      const STORAGE_KEY = "class_g3_state_v1";
+      const AR = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
+      const toAr = (n) => String(n).replace(/\d/g, (d) => AR[Number(d)]);
+      const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
 
-<script>
-(function(){
-  var KEY = "class_g3_state_v1";
-  var MODES = [
-    {id:"place", ic:"🏛️", name:"القيمة المنزلية", term:"t1", tag:"ف١"},
-    {id:"addsub", ic:"➕", name:"الجمع والطرح", term:"t1", tag:"ف١"},
-    {id:"muldiv", ic:"✖️", name:"الضرب والقسمة", term:"all", tag:"ف١ • ف٢"},
-    {id:"frac", ic:"🍕", name:"الكسور والتمثيل", term:"t2", tag:"ف٢"},
-    {id:"geo", ic:"📏", name:"المحيط والقياس", term:"t2", tag:"ف٢"}
-  ];
+      const state = Object.assign(
+        { mode: "mul", score: 0, streak: 0, attempts: 0 },
+        JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}")
+      );
 
-  function ar(n){ return String(n).replace(/\d/g, function(d){ return "٠١٢٣٤٥٦٧٨٩"[d]; }); }
-  function rand(a,b){ return Math.floor(Math.random()*(b-a+1))+a; }
-  function shuffle(arr){
-    var a = arr.slice();
-    for(var i=a.length-1;i>0;i--){
-      var j = rand(0,i), t = a[i]; a[i] = a[j]; a[j] = t;
-    }
-    return a;
-  }
+      let current = null;
+      let locked = false;
 
-  function load(){
-    var def = {score:0, streak:0, term:"all", mode:"place"};
-    try{
-      var s = JSON.parse(localStorage.getItem(KEY));
-      if(s && typeof s === "object") def = Object.assign(def, s);
-    }catch(e){}
-    return def;
-  }
-  var st = load();
-  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} }
+      const promptEl = document.getElementById("prompt");
+      const optsEl = document.getElementById("opts");
+      const msgEl = document.getElementById("msg");
+      const scorePill = document.getElementById("scorePill");
+      const streakPill = document.getElementById("streakPill");
+      const donePill = document.getElementById("donePill");
+      const netPill = document.getElementById("netPill");
 
-  var audioCtx = null;
-  function tone(ok){
-    try{
-      if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      var o = audioCtx.createOscillator(), g = audioCtx.createGain();
-      o.frequency.value = ok ? 660 : 280;
-      g.gain.setValueAtTime(.1, audioCtx.currentTime);
-      g.gain.exponentialRampToValueAtTime(.001, audioCtx.currentTime + .22);
-      o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + .22);
-    }catch(e){}
-  }
-
-  function setMsg(t, cls){
-    var el = document.getElementById("feedback");
-    el.textContent = t; el.className = "feedback" + (cls ? " " + cls : "");
-  }
-
-  function reward(ok, msg){
-    if(ok){
-      st.score += 10; st.streak += 1; tone(true); save(); renderChrome();
-      setMsg("أحسنت يا بطل! " + msg, "ok");
-      setTimeout(function(){ setMsg("",""); renderBoard(); }, 1050);
-    }else{
-      st.streak = 0; tone(false); save(); renderChrome();
-      setMsg("نراجع الفكرة بهدوء ثم نجرب مرة ثانية.", "try");
-    }
-  }
-
-  function renderChrome(){
-    document.getElementById("scoreBadge").textContent = "🏆 النقاط: " + ar(st.score);
-    document.getElementById("streakBadge").textContent = "🔥 السلسلة: " + ar(st.streak);
-
-    document.querySelectorAll("#termSeg button").forEach(function(b){
-      b.classList.toggle("active", b.dataset.term === st.term);
-    });
-
-    var tabs = document.getElementById("tabs"); tabs.innerHTML = "";
-    var visible = MODES.filter(function(m){ return st.term === "all" || m.term === st.term || m.term === "all"; });
-    if(!visible.some(function(m){ return m.id === st.mode; })) st.mode = visible[0].id;
-
-    visible.forEach(function(m){
-      var b = document.createElement("button"); b.type = "button";
-      b.className = "tab" + (st.mode === m.id ? " active" : "");
-      b.innerHTML = "<span class='ic'>" + m.ic + "</span><span>" + m.name + "</span><span class='tag'>" + m.tag + "</span>";
-      b.onclick = function(){ st.mode = m.id; save(); setMsg("",""); renderChrome(); renderBoard(); };
-      tabs.appendChild(b);
-    });
-  }
-
-  function buildChoices(ans, spread){
-    var set = new Set([ans]);
-    while(set.size < 4){
-      var cand = ans + rand(-spread, spread);
-      if(cand >= 0 && cand !== ans) set.add(cand);
-    }
-    return shuffle(Array.from(set));
-  }
-
-  function renderBoard(){
-    var box = document.getElementById("board");
-    var m = st.mode;
-
-    if(m === "place"){
-      var h = rand(1,9), t = rand(0,9), o = rand(0,9);
-      var ans = h*100 + t*10 + o;
-      var choices = buildChoices(ans, 120);
-      box.innerHTML = "<div class='q-head'>🏛️ ما العدد الممثَّل في لوحة المنازل؟</div>"
-        + "<div class='place-board'>"
-        + "<div class='col-box hundreds'><div class='col-lbl'>المئات</div><div class='col-num'>" + ar(h) + "</div></div>"
-        + "<div class='col-box tens'><div class='col-lbl'>العشرات</div><div class='col-num'>" + ar(t) + "</div></div>"
-        + "<div class='col-box ones'><div class='col-lbl'>الآحاد</div><div class='col-num'>" + ar(o) + "</div></div>"
-        + "</div><div class='opts' id='opts'></div>";
-      renderOpts(choices, ans, "القيمة المنزلية مضبوطة.");
-
-    }else if(m === "addsub"){
-      var isAdd = Math.random() < 0.5;
-      var a = rand(120, 650), b = rand(110, 320);
-      if(!isAdd && b > a){ var tmp = a; a = b; b = tmp; }
-      var ans = isAdd ? a + b : a - b;
-      var op = isAdd ? "+" : "−";
-      box.innerHTML = "<div class='q-head'>➕ تحدّي الجمع والطرح (ف١)</div>"
-        + "<div class='math-box'>" + ar(a) + " " + op + " " + ar(b) + " = ؟</div>"
-        + "<div class='input-row'>"
-        + "<input class='ans-inp' id='ansInp' type='text' inputmode='numeric' placeholder='اكتب الناتج'>"
-        + "<button class='btn btn-ok' id='chkInp' type='button'>تحقّق</button>"
-        + "</div>";
-      function check(){
-        var raw = (document.getElementById("ansInp").value || "").replace(/[٠-٩]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩".indexOf(d); }).trim();
-        reward(Number(raw) === ans, "الناتج هو " + ar(ans) + ".");
+      function saveState() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       }
-      document.getElementById("chkInp").onclick = check;
-      document.getElementById("ansInp").addEventListener("keydown", function(e){ if(e.key === "Enter") check(); });
 
-    }else if(m === "muldiv"){
-      var isMul = Math.random() < 0.6;
-      var x = rand(2,9), y = rand(2,9);
-      var ans = isMul ? x*y : x;
-      var expr = isMul ? (ar(x) + " × " + ar(y) + " = ؟") : (ar(x*y) + " ÷ " + ar(y) + " = ؟");
-      var choices = buildChoices(ans, 12);
-      box.innerHTML = "<div class='q-head'>✖️ مختبر الضرب والقسمة (ف١ • ف٢)</div>"
-        + "<div class='math-box'>" + expr + "</div>"
-        + "<div class='opts' id='opts'></div>";
-      renderOpts(choices, ans, "حقيقة رياضية متقنة.");
+      function renderChrome() {
+        scorePill.textContent = "النقاط: " + toAr(state.score);
+        streakPill.textContent = "السلسلة: " + toAr(state.streak);
+        donePill.textContent = "المحاولات: " + toAr(state.attempts);
+        document.querySelectorAll(".mode-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.mode === state.mode);
+        });
+      }
 
-    }else if(m === "frac"){
-      var denom = [2,3,4,5,6,8][rand(0,5)];
-      var num = rand(1, denom-1);
-      var names = {2:"نصف",3:"ثلثان",4:"أرباع",5:"أخماس",6:"أسداس",8:"أثمان"};
-      var segs = "";
-      for(var i=0;i<denom;i++) segs += "<div class='frac-seg" + (i<num?" filled":"") + "'>١/" + ar(denom) + "</div>";
-      var opts = shuffle([
-        num + "/" + denom,
-        denom + "/" + num,
-        ((num%denom)+1) + "/" + denom,
-        "1/" + denom
-      ].filter(function(v,i,self){ return self.indexOf(v)===i; }).slice(0,4));
-      if(opts.indexOf(num+"/"+denom) === -1) opts[0] = num+"/"+denom;
-      opts = shuffle(opts);
+      function setMsg(text, color) {
+        msgEl.textContent = text;
+        msgEl.style.color = color || "var(--text)";
+      }
 
-      box.innerHTML = "<div class='q-head'>🍕 ما الكسر الذي يمثّل الجزء المظلّل؟ (ف٢)</div>"
-        + "<div class='q-sub'>تلميح: " + (names[denom] || "أجزاء متطابقة") + "</div>"
-        + "<div class='frac-bar' style='grid-template-columns:repeat(" + denom + ",1fr)'>" + segs + "</div>"
-        + "<div class='opts' id='opts'></div>";
-      var ob = document.getElementById("opts");
-      opts.forEach(function(val){
-        var parts = val.split("/");
-        var b = document.createElement("button"); b.type = "button"; b.className = "opt";
-        b.textContent = ar(parts[0]) + " / " + ar(parts[1]);
-        b.onclick = function(){
-          var ok = val === (num + "/" + denom);
-          b.classList.add(ok ? "good" : "bad");
-          reward(ok, "الكسر هو " + ar(num) + " من " + ar(denom) + ".");
-        };
-        ob.appendChild(b);
+      function makeQuestion() {
+        if (state.mode === "add") {
+          const a = randInt(120, 650);
+          const b = randInt(40, 320);
+          return { text: `ما ناتج جمع ${toAr(a)} + ${toAr(b)} ؟`, ans: a + b };
+        }
+        if (state.mode === "sub") {
+          const a = randInt(300, 900);
+          const b = randInt(50, a - 20);
+          return { text: `ما ناتج طرح ${toAr(a)} − ${toAr(b)} ؟`, ans: a - b };
+        }
+        if (state.mode === "place") {
+          const num = randInt(105, 995);
+          const hundreds = Math.floor(num / 100) * 100;
+          return { text: `ما القيمة المنزلية للرقم المئات في العدد ${toAr(num)} ؟`, ans: hundreds };
+        }
+        const a = randInt(2, 10);
+        const b = randInt(2, 10);
+        return { text: `كم يساوي ${toAr(a)} × ${toAr(b)} ؟`, ans: a * b };
+      }
+
+      function renderOpts(choices, ans, okMsg) {
+        optsEl.innerHTML = "";
+        choices.forEach((val) => {
+          const b = document.createElement("button");
+          b.className = "opt";
+          b.textContent = toAr(val);
+          b.addEventListener("click", () => {
+            if (locked) return;
+            locked = true;
+            state.attempts += 1;
+            if (val === ans) {
+              b.classList.add("ok");
+              state.score += 10;
+              state.streak += 1;
+              setMsg(okMsg || "أحسنت! إجابة صحيحة.", "#4ade80");
+            } else {
+              b.classList.add("err");
+              state.streak = 0;
+              setMsg(`الإجابة الصحيحة هي ${toAr(ans)}.`, "#f87171");
+            }
+            saveState();
+            renderChrome();
+          });
+          optsEl.appendChild(b);
+        });
+      }
+
+      function renderBoard() {
+        locked = false;
+        current = makeQuestion();
+        promptEl.textContent = current.text;
+        setMsg("", "");
+        const set = new Set([current.ans]);
+        while (set.size < 4) {
+          const delta = randInt(1, 5) * (current.ans >= 100 ? 100 : 1) * (Math.random() < 0.5 ? -1 : 1);
+          const candidate = Math.max(0, current.ans + delta);
+          if (candidate !== current.ans) set.add(candidate);
+        }
+        const choices = Array.from(set).sort(() => Math.random() - 0.5);
+        renderOpts(choices, current.ans, "ممتاز! واصل التحدي.");
+      }
+
+      document.querySelectorAll(".mode-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.mode = btn.dataset.mode;
+          saveState();
+          renderChrome();
+          renderBoard();
+        });
       });
 
-    }else if(m === "geo"){
-      var w = rand(3,9), h = rand(2,7);
-      var peri = 2*(w+h);
-      var choices = buildChoices(peri, 6);
-      box.innerHTML = "<div class='q-head'>📏 احسب محيط المستطيل (ف٢)</div>"
-        + "<div class='math-box'>الطول = " + ar(w) + " سم • العرض = " + ar(h) + " سم</div>"
-        + "<div class='q-sub'>المحيط = مجموع أطوال الأضلاع</div>"
-        + "<div class='opts' id='opts'></div>";
-      renderOpts(choices, peri, "المحيط يساوي " + ar(peri) + " سم.");
-    }
-  }
+      document.getElementById("nextBtn").addEventListener("click", renderBoard);
+      document.getElementById("resetBtn").addEventListener("click", () => {
+        state.score = 0;
+        state.streak = 0;
+        state.attempts = 0;
+        saveState();
+        renderChrome();
+        setMsg("", "");
+        renderBoard();
+      });
 
-  function renderOpts(choices, ans, okMsg){
-    var ob = document.getElementById("opts");
-    choices.forEach(function(val){
-      var b = document.createElement("button"); b.type = "button"; b.className = "opt";
-      b.textContent = ar(val);
-      b.onclick = function(){
-        var ok = val === ans;
-        b.classList.add(ok ? "good" : "bad");
-        reward(ok, okMsg);
-      };
-      ob.appendChild(b);
-    });
-  }
+      function updateNetStatus() {
+        netPill.textContent = navigator.onLine ? "الحالة: متصل" : "الحالة: دون نت";
+      }
+      window.addEventListener("online", updateNetStatus);
+      window.addEventListener("offline", updateNetStatus);
+      updateNetStatus();
 
-  document.querySelectorAll("#termSeg button").forEach(function(b){
-    b.onclick = function(){ st.term = b.dataset.term; save(); setMsg("",""); renderChrome(); renderBoard(); };
-  });
-  document.getElementById("nextBtn").onclick = function(){ setMsg("",""); renderBoard(); };
-  document.getElementById("resetBtn").onclick = function(){
-    st.score = 0; st.streak = 0; save(); setMsg("",""); renderChrome(); renderBoard();
-  };
+      renderChrome();
+      renderBoard();
 
-  renderChrome();
-  renderBoard();
-})();
-</script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
