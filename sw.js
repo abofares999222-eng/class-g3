@@ -1,4 +1,4 @@
-const CACHE_NAME = "class-g3-v1";
+const CACHE_NAME = "class-g3-v2";
 const ASSETS = [
   "./",
   "./index.html",
@@ -20,9 +20,19 @@ self.addEventListener("activate", (event) => {
           .filter((k) => k.startsWith("class-g3-") && k !== CACHE_NAME)
           .map((k) => caches.delete(k))
       )
-    )
+    ).then(() => self.clients.claim())
+     .then(() =>
+       self.clients.matchAll({ type: "window" }).then((clients) => {
+         clients.forEach((client) => client.postMessage({ type: "SW_UPDATED", version: CACHE_NAME }));
+       })
+     )
   );
-  self.clients.claim();
+});
+
+self.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "SKIP_WAITING") {
+    self.skipWaiting();
+  }
 });
 
 self.addEventListener("fetch", (event) => {
