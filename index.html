@@ -141,6 +141,7 @@
       <button class="mode-btn" data-mode="place">القيمة المنزلية</button>
       <button class="primary" id="nextBtn">سؤال جديد</button>
       <button id="resetBtn">تصفير التقدم</button>
+      <button id="updateBtn" style="display:none;background:#d97706;border-color:#fbbf24;">تحديث اللعبة</button>
     </div>
 
     <section class="card">
@@ -289,9 +290,52 @@
       renderBoard();
 
       if ("serviceWorker" in navigator) {
+        const updateBtn = document.getElementById("updateBtn");
+        let waitingWorker = null;
+
+        function showUpdateButton(worker) {
+          waitingWorker = worker;
+          if (updateBtn) updateBtn.style.display = "inline-block";
+        }
+
         window.addEventListener("load", () => {
-          navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
+          navigator.serviceWorker.register("./sw.js", { scope: "./" }).then((reg) => {
+            if (reg.waiting) showUpdateButton(reg.waiting);
+
+            reg.addEventListener("updatefound", () => {
+              const newWorker = reg.installing;
+              if (!newWorker) return;
+              newWorker.addEventListener("statechange", () => {
+                if (newWorker.state === "installed" && navigator.serviceWorker.controller) {
+                  showUpdateButton(newWorker);
+                }
+              });
+            });
+          }).catch(() => {});
         });
+
+        navigator.serviceWorker.addEventListener("message", (event) => {
+          if (event.data && event.data.type === "SW_UPDATED") {
+            setMsg("تم تجهيز نسخة أحدث من المختبر.", "#fbbf24");
+          }
+        });
+
+        let refreshing = false;
+        navigator.serviceWorker.addEventListener("controllerchange", () => {
+          if (refreshing) return;
+          refreshing = true;
+          window.location.reload();
+        });
+
+        if (updateBtn) {
+          updateBtn.addEventListener("click", () => {
+            if (waitingWorker) {
+              waitingWorker.postMessage({ type: "SKIP_WAITING" });
+            } else {
+              window.location.reload();
+            }
+          });
+        }
       }
     })();
   </script>
